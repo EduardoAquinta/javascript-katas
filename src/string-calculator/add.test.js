@@ -40,27 +40,32 @@ describe('add', () => {
   });
 
   describe('returns an error when the last character is a seperator', () => {
-  test.each([
-    ["1,1,"],
-    ["1,1\n"]
-  ])('given "%s" returns "%s"', (input) => {
+    test.each([
+      ["1,1,"],
+      ["1,1\n"]
+    ])('given "%s" returns "%s"', (input) => {
       expect(add(input)).toBe("Number expected but EOF found.");
     });
   });
 
   describe('can use customer seperators', () => {
-  test.each([
-    ["//;\n1;2", "3"],
-    ["//|\n1|2|3", "6"],
-    ["//sep\n2sep3", "5"]
-  ])('given "%s" returns "%s"', (input, expected) => {
+    test.each([
+      ["//;\n1;2", "3"],
+      ["//|\n1|2|3", "6"],
+      ["//sep\n2sep3", "5"]
+    ])('given "%s" returns "%s"', (input, expected) => {
       expect(add(input)).toBe(expected);
     });
-    test('returns an error for an invalid seperator', () => {
-      expect(add("//|\n1|2,3")).toBe("'|' expected but ',' found at position 3.");
-    })
-  });
 
+    describe('returns an error for an invalid seperator', () => {
+      test.each([
+        ["//|\n1|2,3", "'|' expected but ',' found at position 3."],
+        ["//|\n1|2|3*4", "'|' expected but '*' found at position 5."],
+      ])('given "%s" returns "%s"', (input, expected) => {
+        expect(add(input)).toBe(expected);
+      });
+    });
+  });
 });
 
 
