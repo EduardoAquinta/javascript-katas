@@ -56,7 +56,11 @@ describe('add', () => {
   ])('given "%s" returns "%s"', (input, expected) => {
       expect(add(input)).toBe(expected);
     });
+    test('returns an error for an invalid seperator', () => {
+      expect(add("//|\n1|2,3")).toBe("'|' expected but ',' found at position 3.");
+    })
   });
+
 });
 
 
