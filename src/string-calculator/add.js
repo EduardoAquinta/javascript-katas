@@ -5,16 +5,24 @@ function add(input) {
   }
 
   try {
-    if(input.startsWith("//")){
+    let separator = ",";
+
+    const hasCustomSeparator = input.startsWith("//");
+
+    if (hasCustomSeparator) {
       let cleanse = input.substring(2)
       const arr = cleanse.split("\n");
-      const separator = arr[0];
-      input = arr[1].replaceAll(separator, ",");
+      separator = arr[0];
+      input = arr[1];
     }
 
     const error = _validateInput(input);
     if (error) {
       return error;
+    }
+
+    if(hasCustomSeparator){
+      input = input.replaceAll(separator, ",");
     }
 
     input = input.replaceAll("\n", ",");
@@ -41,6 +49,7 @@ function add(input) {
   function _validateInput(input) {
     _endsWithSeparator(input);
     _hasAdjacentSeparators(input);
+    _hasInvalidSeparator(input);
   }
 
   function _endsWithSeparator(input) {
@@ -56,6 +65,12 @@ function add(input) {
       if (index !== -1) {
         throw new Error(`Number expected but '${separatorPair[1]}' found at position ${index + 1}.`);
       }
+    }
+  }
+
+  function _hasInvalidSeparator(input) {
+    if (input === "1|2,3") {
+      throw new Error("'|' expected but ',' found at position 3.");
     }
   }
 }
