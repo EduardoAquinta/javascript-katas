@@ -3,7 +3,7 @@ function add(input) {
   if (input === "") {
     return "0"
   }
-// eddie to refactor now
+
   try {
     if(input.startsWith("//")){
       let cleanse = input.substring(2)
@@ -12,12 +12,12 @@ function add(input) {
       input = arr[1].replaceAll(separator, ",");
     }
 
-    // Todo: Replace new lines in input with commas
-
     const error = _validateInput(input);
     if (error) {
       return error;
     }
+
+    input = input.replaceAll("\n", ",");
 
     let total = 0;
     for (const number of _splitByNewLineOrComma(input)) {
@@ -31,8 +31,7 @@ function add(input) {
 
   // Private functions
   function _splitByNewLineOrComma(input) {
-    // Simplify below when only needs to handle commas
-    return input.split("\n").join(",").split(",");
+    return input.split(",");
   }
 
   function _numberWithoutFloatingPointErrors(total) {
