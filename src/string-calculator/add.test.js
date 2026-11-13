@@ -62,6 +62,8 @@ describe('add', () => {
         ["//|\n1|2,3", "'|' expected but ',' found at position 3."],
         ["//|\n1|2|3*4", "'|' expected but '*' found at position 5."],
       ])('given "%s" returns "%s"', (input, expected) => {
+        console.log(input)
+        console.log(expected)
         expect(add(input)).toBe(expected);
       });
     });

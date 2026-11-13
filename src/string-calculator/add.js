@@ -16,7 +16,7 @@ function add(input) {
       input = arr[1];
     }
 
-    const error = _validateInput(input);
+    const error = _validateInput(input, separator);
     if (error) {
       return error;
     }
@@ -46,10 +46,10 @@ function add(input) {
     return Math.round(total * 1e10) / 1e10;
   }
 
-  function _validateInput(input) {
+  function _validateInput(input, seperator) {
     _endsWithSeparator(input);
     _hasAdjacentSeparators(input);
-    _hasInvalidSeparator(input);
+    _hasInvalidSeparator(input, seperator);
   }
 
   function _endsWithSeparator(input) {
@@ -68,10 +68,34 @@ function add(input) {
     }
   }
 
-  function _hasInvalidSeparator(input) {
-    if (input === "1|2,3") {
-      throw new Error("'|' expected but ',' found at position 3.");
+  function _hasInvalidSeparator(input, separator) {
+    invalid = __findFirstInvalidDelimiter(input.replaceAll("\n", ","), separator);
+      if(invalid){
+        throw new Error(`'${separator}' expected but '${invalid.delimiter}' found at position ${invalid.position}.`);
+      } 
+  }
+
+  function __findFirstInvalidDelimiter(input, validDelimiter) {
+    const numberPattern = /\d+(?:\.\d+)?/g; 
+    let lastEnd = 0;
+    let isFirst = true;
+
+    for (const match of input.matchAll(numberPattern)) {
+      const gap = input.slice(lastEnd, match.index);
+
+      if (gap && (isFirst || gap !== validDelimiter)) {
+        return { delimiter: gap, position: lastEnd };
+      }
+
+      lastEnd = match.index + match[0].length;
+      isFirst = false;
     }
+
+    if (lastEnd < input.length) {
+      return { delimiter: input.slice(lastEnd), position: lastEnd };
+    }
+
+    return null;
   }
 }
 
