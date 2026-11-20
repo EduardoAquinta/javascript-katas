@@ -18,7 +18,7 @@ function add(input) {
 
     _validateInput(input, separator);
 
-    if(hasCustomSeparator){
+    if (hasCustomSeparator) {
       input = input.replaceAll(separator, ",");
     }
 
@@ -67,9 +67,9 @@ function add(input) {
 
   function _hasInvalidSeparator(input, separator) {
     const invalid = _findFirstInvalidDelimiter(input.replaceAll("\n", ","), separator);
-      if(invalid){
-        throw new Error(`'${separator}' expected but '${invalid.delimiter}' found at position ${invalid.position}.`);
-      } 
+    if (invalid) {
+      throw new Error(`'${separator}' expected but '${invalid.delimiter}' found at position ${invalid.position}.`);
+    }
   }
 
   function _findFirstInvalidDelimiter(input, validDelimiter) {
@@ -80,7 +80,7 @@ function add(input) {
       } else {
         const number = input.slice(position).match(/^\d+(?:\.\d+)?/);
         if (!number) {
-          return { delimiter: input[position], position };
+          return {delimiter: input[position], position};
         }
         position += number[0].length;
       }

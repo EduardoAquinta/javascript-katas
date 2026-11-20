@@ -56,17 +56,17 @@ describe('add', () => {
     ])('given "%s" returns "%s"', (input, expected) => {
       expect(add(input)).toBe(expected);
     });
+  });
 
-    describe('returns an error for an invalid seperator', () => {
-      test.each([
-        ["//|\n1|2,3", "'|' expected but ',' found at position 3."],
-        ["//|\n1|2|3*4", "'|' expected but '*' found at position 5."],
-        ["1,2.2,.3,4", "',' expected but '.' found at position 6."],
-      ])('given "%s" returns "%s"', (input, expected) => {
-        console.log(input)
-        console.log(expected)
-        expect(add(input)).toBe(expected);
-      });
+  describe('returns an error for an invalid seperator', () => {
+    test.each([
+      ["//|\n1|2,3", "'|' expected but ',' found at position 3."],
+      ["//|\n1|2|3*4", "'|' expected but '*' found at position 5."],
+      ["1,2.2,.3,4", "',' expected but '.' found at position 6."],
+    ])('given "%s" returns "%s"', (input, expected) => {
+      console.log(input)
+      console.log(expected)
+      expect(add(input)).toBe(expected);
     });
   });
 });
