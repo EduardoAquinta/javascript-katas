@@ -88,6 +88,23 @@ function add(input) {
     }
     return null
   }
+
+  function _findFirstInvalidDelimiter(input, validDelimiter) {
+    let position = 0;
+    while (position < input.length) {
+      if (input.startsWith(validDelimiter, position)) {
+        position += validDelimiter.length;
+      } else {
+        const number = input.slice(position).match(/^\d+(?:\.\d+)?/);
+        if (!number) {
+          return { delimiter: input[position], position };
+        }
+        position += number[0].length;
+      }
+    }
+
+    return null;
+  }
 }
 
 
