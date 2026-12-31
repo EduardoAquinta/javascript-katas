@@ -64,11 +64,19 @@ describe('add', () => {
       ["//|\n1|2|3*4", "'|' expected but '*' found at position 5."],
       ["1,2.2,.3,4", "',' expected but '.' found at position 6."],
     ])('given "%s" returns "%s"', (input, expected) => {
-      console.log(input)
-      console.log(expected)
       expect(add(input)).toBe(expected);
     });
   });
+
+  describe('returns an error for negative numbers', () => {
+    test.each([
+      ["-1,2", "Negative not allowed : -1"],
+      // ["2,-4,-5", "Negative not allowed : -4, -5"],
+    ])('given "%s" returns "%s"', (input, expected) => {
+      expect(add(input)).toBe(expected);
+    });
+  });
+
 });
 
 
