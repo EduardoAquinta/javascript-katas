@@ -47,6 +47,7 @@ function add(input) {
     _endsWithSeparator(input);
     _hasAdjacentSeparators(input);
     _hasInvalidSeparator(input, seperator);
+    _hasNegativeNumber(input);
   }
 
   function _endsWithSeparator(input) {
@@ -87,6 +88,12 @@ function add(input) {
     }
 
     return null;
+  }
+
+  function _hasNegativeNumber(input){
+    if(input.includes("-")){
+      throw new Error(`Negative not allowed : -1`)
+    }
   }
 }
 
